@@ -24,7 +24,14 @@ public class Main extends Application {
     @Override
     public void start(Stage stage) {
         Label label = new Label("00:00:00");
+        label.setStyle(
+                "-fx-font-family: monospace;" +
+                "-fx-font-size: 48px;" +
+                "-fx-font-weight: bold;" +
+                "-fx-text-fill: white;");
+
         Button startButton = new Button("Start");
+        startButton.setStyle("-fx-background-color: #2ecc71; -fx-text-fill: white;");
 
         Timeline timeline = new Timeline(
                 new KeyFrame(Duration.millis(100), _ -> {
@@ -40,27 +47,30 @@ public class Main extends Application {
                 startTime = System.currentTimeMillis() - elapsedBeforePause;
                 running = true;
                 startButton.setText("Pause");
+                startButton.setStyle("-fx-background-color: #e74c3c; -fx-text-fill: white;");
             } else  {
                 elapsedBeforePause = System.currentTimeMillis() - startTime;
                 label.setText(formatTime(elapsedBeforePause));
                 running = false;
                 startButton.setText("Start");
+                startButton.setStyle("-fx-background-color: #2ecc71; -fx-text-fill: white;");
             }
         });
 
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
 
-        VBox root = new VBox(10, label, startButton);
-        Scene scene = new Scene(root, 400, 200);
+        VBox root = new VBox(20, label, startButton);
+        root.setAlignment(Pos.CENTER);
+        root.setStyle("-fx-background-color: #1e1e1e;");
 
+        Scene scene = new Scene(root, 400, 200);
         scene.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.SPACE) {
                 startButton.fire();
             }
         });
 
-        root.setAlignment(Pos.CENTER);
         stage.setScene(scene);
         stage.setTitle("Tracker");
         stage.show();
