@@ -18,6 +18,7 @@ public class Main extends Application {
     private long startTime;
     private long elapsedBeforePause;
     private boolean running;
+    private static final String ZERO = "00:00:00.00";
 
     TimerStorage storage = new TimerStorage();
 
@@ -32,7 +33,7 @@ public class Main extends Application {
         startTime = Long.parseLong(props.getProperty("startTime", "0"));
         elapsedBeforePause = Long.parseLong(props.getProperty("elapsedBeforePause", "0"));
 
-        Label label = new Label("00:00:00");
+        Label label = new Label(ZERO);
         label.setStyle(
                 "-fx-font-family: monospace;" +
                 "-fx-font-size: 48px;" +
@@ -51,7 +52,7 @@ public class Main extends Application {
         updateButton(startButton);
 
         Timeline timeline = new Timeline(
-                new KeyFrame(Duration.millis(100), _ -> {
+                new KeyFrame(Duration.millis(10), _ -> {
                     if (running) {
                         long elapsed = System.currentTimeMillis() - startTime;
                         label.setText(formatTime(elapsed));
@@ -111,7 +112,8 @@ public class Main extends Application {
         long hours = sec / 3600;
         long minutes = sec % 3600 / 60;
         long seconds = sec % 60;
-        return String.format("%02d:%02d:%02d", hours, minutes, seconds);
+        long cent = ms % 1000 / 10;
+        return String.format("%02d:%02d:%02d.%02d", hours, minutes, seconds, cent);
     }
 
     private void updateButton(Button button) {
