@@ -40,7 +40,12 @@ public class Main extends Application {
                 "-fx-text-fill: white;");
 
         Button startButton = new Button("Start");
+        startButton.setPrefSize(60, 30);
         startButton.setStyle("-fx-background-color: #2ecc71; -fx-text-fill: white;");
+
+        Button resetButton = new Button("Reset");
+        resetButton.setPrefSize(60, 30);
+        resetButton.setStyle("-fx-background-color: #5dade2; -fx-text-fill: white;");
 
         label.setText(formatTime(elapsedBeforePause));
         updateButton(startButton);
@@ -53,6 +58,15 @@ public class Main extends Application {
                     }
                 })
         );
+
+        resetButton.setOnAction(e -> {
+            running = false;
+            elapsedBeforePause = 0;
+            startTime = 0;
+
+            label.setText(ZERO);
+            updateButton(startButton);
+        });
 
         startButton.setOnAction(e -> {
             if (!running) {
@@ -77,6 +91,9 @@ public class Main extends Application {
         scene.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.SPACE) {
                 startButton.fire();
+            }
+            if (e.getCode() == KeyCode.R) {
+                resetButton.fire();
             }
         });
 
