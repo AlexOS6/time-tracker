@@ -12,6 +12,8 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 
+import java.util.Properties;
+
 public class Main extends Application {
     private long startTime;
     private long elapsedBeforePause;
@@ -40,6 +42,9 @@ public class Main extends Application {
         Button startButton = new Button("Start");
         startButton.setStyle("-fx-background-color: #2ecc71; -fx-text-fill: white;");
 
+        label.setText(formatTime(elapsedBeforePause));
+        updateButton(startButton);
+
         Timeline timeline = new Timeline(
                 new KeyFrame(Duration.millis(100), _ -> {
                     if (running) {
@@ -53,15 +58,12 @@ public class Main extends Application {
             if (!running) {
                 startTime = System.currentTimeMillis() - elapsedBeforePause;
                 running = true;
-                startButton.setText("Pause");
-                startButton.setStyle("-fx-background-color: #e74c3c; -fx-text-fill: white;");
             } else  {
                 elapsedBeforePause = System.currentTimeMillis() - startTime;
                 label.setText(formatTime(elapsedBeforePause));
                 running = false;
-                startButton.setText("Start");
-                startButton.setStyle("-fx-background-color: #2ecc71; -fx-text-fill: white;");
             }
+            updateButton(startButton);
         });
 
         timeline.setCycleCount(Timeline.INDEFINITE);
@@ -93,5 +95,15 @@ public class Main extends Application {
         long minutes = sec % 3600 / 60;
         long seconds = sec % 60;
         return String.format("%02d:%02d:%02d", hours, minutes, seconds);
+    }
+
+    private void updateButton(Button button) {
+        if (running) {
+            button.setText("Pause");
+            button.setStyle("-fx-background-color: #e74c3c; -fx-text-fill: white;");
+        } else  {
+            button.setText("Start");
+            button.setStyle("-fx-background-color: #2ecc71; -fx-text-fill: white;");
+        }
     }
 }
