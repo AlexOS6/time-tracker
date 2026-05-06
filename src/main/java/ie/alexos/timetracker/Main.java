@@ -83,7 +83,7 @@ public class Main extends Application {
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
 
-        VBox root = new VBox(20, label, startButton);
+        VBox root = new VBox(20, label, startButton,  resetButton);
         root.setAlignment(Pos.CENTER);
         root.setStyle("-fx-background-color: #1e1e1e;");
 
