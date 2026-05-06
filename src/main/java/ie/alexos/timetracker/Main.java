@@ -14,8 +14,10 @@ import javafx.util.Duration;
 
 public class Main extends Application {
     private long startTime;
-    private long elapsedBeforePause = 0;
-    private boolean running = false;
+    private long elapsedBeforePause;
+    private boolean running;
+
+    TimerStorage storage = new TimerStorage();
 
     public static void main(String[] args) {
         launch(args);
@@ -23,6 +25,11 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) {
+        Properties props = storage.load();
+        running = Boolean.parseBoolean(props.getProperty("running", "false"));
+        startTime = Long.parseLong(props.getProperty("startTime", "0"));
+        elapsedBeforePause = Long.parseLong(props.getProperty("elapsedBeforePause", "0"));
+
         Label label = new Label("00:00:00");
         label.setStyle(
                 "-fx-font-family: monospace;" +
@@ -74,6 +81,10 @@ public class Main extends Application {
         stage.setScene(scene);
         stage.setTitle("Tracker");
         stage.show();
+
+        stage.setOnCloseRequest(e -> {
+            storage.save(running, startTime, elapsedBeforePause);
+        });
     }
 
     private String formatTime(long ms) {
