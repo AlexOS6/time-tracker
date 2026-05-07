@@ -6,10 +6,11 @@ import java.time.YearMonth;
 
 public class Exporter {
     public void exportReport(long totalTime) {
-        String month = YearMonth.now().toString();
+        String month = YearMonth.now().getMonth().toString();
+        month = month.charAt(0) + month.substring(1).toLowerCase();
 
         String report =
-                month + "Work Report\n" + "Total Time:\n" + TimeUtil.formatTime(totalTime);
+                month + " Work Report\n" + "Total Time:\n" + TimeUtil.formatTime(totalTime);
 
         try (FileWriter writer = new FileWriter(month + "_Report.txt")) {
             writer.write(report);
