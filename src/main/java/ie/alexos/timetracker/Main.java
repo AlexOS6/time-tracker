@@ -8,6 +8,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyCode;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 import javafx.util.Duration;
@@ -18,10 +19,16 @@ public class Main extends Application {
     private long startTime;
     private long elapsedBeforePause;
     private boolean running;
+
     private static final String ZERO = "00:00:00.00";
 
     TimerStorage storage = new TimerStorage();
     Exporter exporter = new Exporter();
+
+    String buttonStyle =
+            "-fx-font-size: 14px;" +
+            "-fx-background-radius: 8;" +
+            "-fx-text-fill: white;";
 
     public static void main(String[] args) {
         launch(args);
@@ -29,6 +36,7 @@ public class Main extends Application {
 
     @Override
     public void start(Stage stage) {
+
         Properties props = storage.load();
         running = Boolean.parseBoolean(props.getProperty("running", "false"));
         startTime = Long.parseLong(props.getProperty("startTime", "0"));
@@ -37,27 +45,26 @@ public class Main extends Application {
         Label label = new Label(ZERO);
         label.setStyle(
                 "-fx-font-family: monospace;" +
-                "-fx-font-size: 48px;" +
+                "-fx-font-size: 56px;" +
                 "-fx-font-weight: bold;" +
                 "-fx-text-fill: white;");
 
         Button startButton = new Button("Start");
-        startButton.setPrefSize(60, 30);
-        startButton.setStyle("-fx-background-color: #2ecc71; -fx-text-fill: white;");
-
         Button resetButton = new Button("Reset");
-        resetButton.setPrefSize(60, 30);
-        resetButton.setStyle("-fx-background-color: #5dade2; -fx-text-fill: white;");
-
         Button exportButton = new Button("Export");
+
+        startButton.setStyle(buttonStyle + "-fx-background-color: #2ecc71;");
+        startButton.setPrefSize(60, 30);
+        resetButton.setStyle(buttonStyle + "-fx-background-color: #5dade2;");
+        resetButton.setPrefSize(60, 30);
+        exportButton.setStyle(buttonStyle + "-fx-background-color: #ffbd52;");
         exportButton.setPrefSize(60, 30);
-        exportButton.setStyle("-fx-background-color: #ffbd52; -fx-text-fill: white;");
 
         label.setText(TimeUtil.formatTime(elapsedBeforePause));
         updateButton(startButton);
 
         Timeline timeline = new Timeline(
-                new KeyFrame(Duration.millis(10), _ -> {
+                new KeyFrame(Duration.millis(10), e -> {
                     if (running) {
                         long elapsed = System.currentTimeMillis() - startTime;
                         label.setText(TimeUtil.formatTime(elapsed));
@@ -65,20 +72,14 @@ public class Main extends Application {
                 })
         );
 
-        resetButton.setOnAction(e -> {
-            running = false;
-            elapsedBeforePause = 0;
-            startTime = 0;
-
-            label.setText(ZERO);
-            updateButton(startButton);
-        });
+        timeline.setCycleCount(Timeline.INDEFINITE);
+        timeline.play();
 
         startButton.setOnAction(e -> {
             if (!running) {
                 startTime = System.currentTimeMillis() - elapsedBeforePause;
                 running = true;
-            } else  {
+            } else {
                 elapsedBeforePause = System.currentTimeMillis() - startTime;
                 running = false;
                 label.setText(TimeUtil.formatTime(elapsedBeforePause));
@@ -86,25 +87,34 @@ public class Main extends Application {
             updateButton(startButton);
         });
 
+        resetButton.setOnAction(e -> {
+            running = false;
+            startTime = 0;
+            elapsedBeforePause = 0;
+
+            label.setText(ZERO);
+            updateButton(startButton);
+        });
+
         exportButton.setOnAction(e -> {
             long currentTime;
             if (running) {
                 currentTime = System.currentTimeMillis() - startTime;
-            } else  {
+            } else {
                 currentTime = elapsedBeforePause;
             }
-
             exporter.exportReport(currentTime);
         });
 
-        timeline.setCycleCount(Timeline.INDEFINITE);
-        timeline.play();
+        HBox buttonRow = new HBox(15, startButton, resetButton, exportButton);
+        buttonRow.setAlignment(Pos.CENTER);
 
-        VBox root = new VBox(20, label, startButton,  resetButton,   exportButton);
+        VBox root = new VBox(40);
         root.setAlignment(Pos.CENTER);
         root.setStyle("-fx-background-color: #1e1e1e;");
+        root.getChildren().addAll(label, buttonRow);
 
-        Scene scene = new Scene(root, 400, 200);
+        Scene scene = new Scene(root, 500, 250);
         scene.setOnKeyPressed(e -> {
             if (e.getCode() == KeyCode.SPACE) {
                 startButton.fire();
@@ -112,9 +122,14 @@ public class Main extends Application {
             if (e.getCode() == KeyCode.R) {
                 resetButton.fire();
             }
+            if (e.getCode() == KeyCode.E) {
+                exportButton.fire();
+            }
         });
 
         stage.setScene(scene);
+        stage.setMinWidth(500);
+        stage.setMinHeight(300);
         stage.setTitle("Tracker");
         stage.show();
 
@@ -126,10 +141,10 @@ public class Main extends Application {
     private void updateButton(Button button) {
         if (running) {
             button.setText("Pause");
-            button.setStyle("-fx-background-color: #e74c3c; -fx-text-fill: white;");
+            button.setStyle(buttonStyle + "-fx-background-color: #e74c3c;");
         } else  {
             button.setText("Start");
-            button.setStyle("-fx-background-color: #2ecc71; -fx-text-fill: white;");
+            button.setStyle(buttonStyle + "-fx-background-color: #2ecc71;");
         }
     }
 }
