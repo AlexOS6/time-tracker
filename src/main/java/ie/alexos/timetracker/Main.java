@@ -21,6 +21,7 @@ public class Main extends Application {
     private static final String ZERO = "00:00:00.00";
 
     TimerStorage storage = new TimerStorage();
+    Exporter exporter = new Exporter();
 
     public static void main(String[] args) {
         launch(args);
@@ -48,14 +49,18 @@ public class Main extends Application {
         resetButton.setPrefSize(60, 30);
         resetButton.setStyle("-fx-background-color: #5dade2; -fx-text-fill: white;");
 
-        label.setText(formatTime(elapsedBeforePause));
+        Button exportButton = new Button("Export");
+        exportButton.setPrefSize(60, 30);
+        exportButton.setStyle("-fx-background-color: #ffbd52; -fx-text-fill: white;");
+
+        label.setText(TimeUtil.formatTime(elapsedBeforePause));
         updateButton(startButton);
 
         Timeline timeline = new Timeline(
                 new KeyFrame(Duration.millis(10), _ -> {
                     if (running) {
                         long elapsed = System.currentTimeMillis() - startTime;
-                        label.setText(formatTime(elapsed));
+                        label.setText(TimeUtil.formatTime(elapsed));
                     }
                 })
         );
@@ -75,16 +80,27 @@ public class Main extends Application {
                 running = true;
             } else  {
                 elapsedBeforePause = System.currentTimeMillis() - startTime;
-                label.setText(formatTime(elapsedBeforePause));
                 running = false;
+                label.setText(TimeUtil.formatTime(elapsedBeforePause));
             }
             updateButton(startButton);
+        });
+
+        exportButton.setOnAction(e -> {
+            long currentTime;
+            if (running) {
+                currentTime = System.currentTimeMillis() - startTime;
+            } else  {
+                currentTime = elapsedBeforePause;
+            }
+
+            exporter.exportReport(currentTime);
         });
 
         timeline.setCycleCount(Timeline.INDEFINITE);
         timeline.play();
 
-        VBox root = new VBox(20, label, startButton,  resetButton);
+        VBox root = new VBox(20, label, startButton,  resetButton,   exportButton);
         root.setAlignment(Pos.CENTER);
         root.setStyle("-fx-background-color: #1e1e1e;");
 
@@ -105,15 +121,6 @@ public class Main extends Application {
         stage.setOnCloseRequest(e -> {
             storage.save(running, startTime, elapsedBeforePause);
         });
-    }
-
-    private String formatTime(long ms) {
-        long sec = ms / 1000;
-        long hours = sec / 3600;
-        long minutes = sec % 3600 / 60;
-        long seconds = sec % 60;
-        long cent = ms % 1000 / 10;
-        return String.format("%02d:%02d:%02d.%02d", hours, minutes, seconds, cent);
     }
 
     private void updateButton(Button button) {
