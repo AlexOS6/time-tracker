@@ -25,40 +25,26 @@ public class Main extends Application {
     TimerStorage storage = new TimerStorage();
     Exporter exporter = new Exporter();
 
-    String buttonStyle =
-            "-fx-font-size: 14px;" +
-            "-fx-background-radius: 8;" +
-            "-fx-text-fill: white;";
-
     public static void main(String[] args) {
         launch(args);
     }
-
     @Override
     public void start(Stage stage) {
-
         Properties props = storage.load();
         running = Boolean.parseBoolean(props.getProperty("running", "false"));
         startTime = Long.parseLong(props.getProperty("startTime", "0"));
         elapsedBeforePause = Long.parseLong(props.getProperty("elapsedBeforePause", "0"));
 
         Label label = new Label(ZERO);
-        label.setStyle(
-                "-fx-font-family: monospace;" +
-                "-fx-font-size: 56px;" +
-                "-fx-font-weight: bold;" +
-                "-fx-text-fill: white;");
+        label.getStyleClass().add("timer-label");
 
         Button startButton = new Button("Start");
         Button resetButton = new Button("Reset");
         Button exportButton = new Button("Export");
 
-        startButton.setStyle(buttonStyle + "-fx-background-color: #2ecc71;");
-        startButton.setPrefSize(60, 30);
-        resetButton.setStyle(buttonStyle + "-fx-background-color: #5dade2;");
-        resetButton.setPrefSize(60, 30);
-        exportButton.setStyle(buttonStyle + "-fx-background-color: #ffbd52;");
-        exportButton.setPrefSize(60, 30);
+        startButton.getStyleClass().add("start-button");
+        resetButton.getStyleClass().add("reset-button");
+        exportButton.getStyleClass().add("export-button");
 
         label.setText(TimeUtil.formatTime(elapsedBeforePause));
         updateButton(startButton);
@@ -111,7 +97,6 @@ public class Main extends Application {
 
         VBox root = new VBox(40);
         root.setAlignment(Pos.CENTER);
-        root.setStyle("-fx-background-color: #1e1e1e;");
         root.getChildren().addAll(label, buttonRow);
 
         Scene scene = new Scene(root, 500, 250);
@@ -127,6 +112,8 @@ public class Main extends Application {
             }
         });
 
+        scene.getStylesheets().add(
+                getClass().getResource("/style.css").toExternalForm());
         stage.setScene(scene);
         stage.setMinWidth(500);
         stage.setMinHeight(300);
@@ -139,12 +126,13 @@ public class Main extends Application {
     }
 
     private void updateButton(Button button) {
+        button.getStyleClass().removeAll("start-button", "pause-button");
         if (running) {
             button.setText("Pause");
-            button.setStyle(buttonStyle + "-fx-background-color: #e74c3c;");
+            button.getStyleClass().add("pause-button");
         } else  {
             button.setText("Start");
-            button.setStyle(buttonStyle + "-fx-background-color: #2ecc71;");
+            button.getStyleClass().add("start-button");
         }
     }
 }

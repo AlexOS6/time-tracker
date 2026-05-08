@@ -1,0 +1,31 @@
+.root {
+    -fx-background-color: #1e1e1e;
+}
+.button {
+    -fx-font-size: 14px;
+    -fx-background-radius: 8;
+    -fx-text-fill: white;
+    -fx-pref-width: 60;
+    -fx-pref-height: 30;
+}
+.button:hover {
+    -fx-opacity: 0.85;
+}
+.start-button {
+    -fx-background-color: #2ecc71;
+}
+.pause-button {
+    -fx-background-color: #e74c3c;
+}
+.reset-button {
+    -fx-background-color: #5dade2;
+}
+.export-button {
+    -fx-background-color: #ffbd52;
+}
+.timer-label {
+    -fx-font-family: monospace;
+    -fx-font-size: 56px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
