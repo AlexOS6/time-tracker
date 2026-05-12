@@ -1,11 +1,9 @@
 package ie.alexos.timetracker;
 
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.util.Properties;
+import javafx.scene.control.Alert;
 
+import java.io.*;
+import java.util.*;
 
 /**
  * Handles <b>saving and loading</b> of timer state to and from a local file.
@@ -34,7 +32,11 @@ public class TimerStorage {
         try (FileOutputStream output = new FileOutputStream("timetracker.properties")) {
             props.store(output, "Timer State");
         } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Save Error");
+            alert.setHeaderText("Could not save timer state.");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
         }
     }
 
@@ -57,7 +59,7 @@ public class TimerStorage {
         try (FileInputStream input = new FileInputStream(file)) {
             props.load(input);
         } catch (IOException e) {
-            System.out.println("Error: " + e.getMessage());
+            System.err.println("Load failed: " + e.getMessage());
         }
         return props;
     }

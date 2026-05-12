@@ -1,8 +1,6 @@
 package ie.alexos.timetracker;
 
-import java.io.FileWriter;
-import java.io.IOException;
-import java.time.YearMonth;
+import javafx.scene.control.Alert;
 
 import java.io.*;
 import java.time.*;
@@ -29,7 +27,11 @@ public class Exporter {
         try (FileWriter writer = new FileWriter(month + "_Report.txt")) {
             writer.write(report);
         } catch (IOException e) {
-            System.out.println("Error writing to file: " + e.getMessage());
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Export Failed");
+            alert.setHeaderText("Could not create report file");
+            alert.setContentText(e.getMessage());
+            alert.showAndWait();
         }
     }
 }
