@@ -4,7 +4,21 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.time.YearMonth;
 
+import java.io.*;
+import java.time.*;
+
+/**
+ * Handles exporting time tracking reports to a "_Report.txt file.
+ */
 public class Exporter {
+
+    /**
+     * Exports the total tracked time for the current month to a "_Report.txt" file.
+     * <p>
+     *     Displays error alert if report cannot be created/exported.
+     * </p>
+     * @param totalTime the total time tracked
+     */
     public void exportReport(long totalTime) {
         String month = YearMonth.now().getMonth().toString();
         month = month.charAt(0) + month.substring(1).toLowerCase();

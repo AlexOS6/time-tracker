@@ -15,6 +15,10 @@ import javafx.util.Duration;
 
 import java.util.Properties;
 
+/**
+ * Entry point for the JavaFX TimeTracker application.
+ * Handles UI setup, timer control, and data storage.
+ */
 public class Main extends Application {
     private long startTime;
     private long elapsedBeforePause;
@@ -25,9 +29,25 @@ public class Main extends Application {
     TimerStorage storage = new TimerStorage();
     Exporter exporter = new Exporter();
 
+    /**
+     * Launches the JavaFX application.
+     * @param args not used in this application.
+     */
     public static void main(String[] args) {
         launch(args);
     }
+
+    /**
+     * Initialises the JavaFX application window.
+     * - Loads saved timer state from storage.
+     * - Builds the UI (label, buttons, layout).
+     * - Sets the timer update loop.
+     * - Sets up event handlers for user interaction.
+     * - Restores previous session state.
+     *
+     * @param stage the primary stage for this application, onto which
+     * the application scene can be set.
+     */
     @Override
     public void start(Stage stage) {
         Properties props = storage.load();
@@ -125,6 +145,7 @@ public class Main extends Application {
         });
     }
 
+    // Updates the button design based on its state (paused or unpaused)
     private void updateButton(Button button) {
         button.getStyleClass().removeAll("start-button", "pause-button");
         if (running) {

@@ -1,6 +1,20 @@
 package ie.alexos.timetracker;
 
+/**
+ * Utility class to format tracked time into a readable timer format.
+ * Converts elapsed time from milliseconds to traditional hh:mm:ss.00 format
+ */
 public class TimeUtil {
+
+    /**
+     * Formats time from milliseconds to a readable format.
+     * - HH: hours
+     * - mm: minutes
+     * - ss: seconds
+     * - 00: centiseconds
+     * @param ms time duration in milliseconds
+     * @return formatted String in HH:mm:ss.00 format
+     */
     public static String formatTime(long ms) {
         long s =  ms / 1000;
         long hours = s / 3600;
