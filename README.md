@@ -23,7 +23,7 @@ Users can pause, reset, or export tracked time to a monthly report text file.
 ## Installation
 #### Clone the repository and open the directory
 ```bash
-git clone https://github.com/AlexOs6/time-tracker.git
+git clone https://github.com/AlexOS6/time-tracker.git
 cd time-tracker
 ```
 ---
