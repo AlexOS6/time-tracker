@@ -49,8 +49,8 @@ src/
  └── main/
      ├── java/
      │    └── ie/alexos/timetracker/
-     │         Main.java
      │         Exporter.java
+     │         Main.java
      │         TimerStorage.java
      │         TimeUtil.java
      └── resources/
